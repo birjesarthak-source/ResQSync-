@@ -61,12 +61,12 @@ export const MetricCard: React.FC<MetricCardProps> = ({
 
   return (
     <div
-      className={`surface-card p-5 border ${styles.border} transition-all hover:-translate-y-0.5 hover:shadow-md`}
+      className={`surface-card p-4 sm:p-5 border ${styles.border} transition-all hover:-translate-y-0.5 hover:shadow-md`}
     >
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-xs font-semibold tracking-wider uppercase text-slate-500 mb-1">{title}</p>
-          <h3 className={`text-2xl font-bold font-mono ${styles.valueColor}`}>{value}</h3>
+          <p className="text-xs font-semibold uppercase text-slate-500 mb-1.5">{title}</p>
+          <h3 className={`text-3xl leading-none font-bold font-mono ${styles.valueColor}`}>{value}</h3>
         </div>
         <div className={`p-2.5 rounded-lg ${styles.iconBg}`}>
           <Icon className="w-5 h-5" />
@@ -74,7 +74,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
       </div>
 
       {(subtitle || trend) && (
-        <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+        <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-3 text-xs">
           {subtitle && <span className="text-slate-500">{subtitle}</span>}
           {trend && (
             <span

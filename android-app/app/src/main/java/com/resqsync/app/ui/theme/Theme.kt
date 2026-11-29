@@ -16,17 +16,20 @@ private val LightColorScheme = lightColorScheme(
     onSecondaryContainer = ResQSyncSuccessGreen,
     tertiary = ResQSyncWarningOrange,
     onTertiary = Color.White,
+    tertiaryContainer = ResQSyncWarningContainer,
+    onTertiaryContainer = ResQSyncWarningOrange,
     background = ResQSyncLightBg,
     onBackground = ResQSyncTextDark,
     surface = ResQSyncLightSurface,
     onSurface = ResQSyncTextDark,
-    surfaceVariant = ResQSyncLightBg,
+    surfaceVariant = Color(0xFFF1F5F9),
     onSurfaceVariant = ResQSyncTextMuted,
     error = ResQSyncEmergencyRed,
     onError = Color.White,
     errorContainer = ResQSyncRedContainer,
     onErrorContainer = ResQSyncEmergencyRed,
-    outline = ResQSyncLightBorder
+    outline = ResQSyncLightBorder,
+    outlineVariant = Color(0xFFE2E8F0)
 )
 
 @Composable

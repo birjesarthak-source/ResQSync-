@@ -59,9 +59,9 @@ export const EmergencyReportsPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-800 tracking-wide flex items-center gap-2">
+          <h1 className="text-2xl font-bold text-slate-900 flex flex-wrap items-center gap-2">
             Emergency Incident Reports
             <span className="text-xs px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-600 border border-blue-200 font-mono font-bold">
               {filteredReports.length} {isDemoMode ? 'Simulated' : 'Live'}
@@ -75,7 +75,7 @@ export const EmergencyReportsPage: React.FC = () => {
         <button
           onClick={() => refetchReports()}
           disabled={isLoadingReports}
-          className="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-2 shadow-xs transition-colors self-start sm:self-auto"
+          className="min-h-10 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors self-start sm:self-auto disabled:cursor-not-allowed disabled:opacity-50"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${isLoadingReports ? 'animate-spin' : ''}`} />
           <span>Refresh Database Feed</span>
@@ -83,7 +83,7 @@ export const EmergencyReportsPage: React.FC = () => {
       </div>
 
       {/* Filters Bar */}
-      <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex flex-col md:flex-row gap-3">
+      <div className="bg-white p-3 sm:p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3">
         {/* Search */}
         <div className="flex-1 relative">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -92,7 +92,7 @@ export const EmergencyReportsPage: React.FC = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search report ID, description, or device..."
-            className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-600"
+            className="w-full min-h-11 bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
           />
         </div>
 
@@ -100,7 +100,7 @@ export const EmergencyReportsPage: React.FC = () => {
         <select
           value={urgencyFilter}
           onChange={(e) => setUrgencyFilter(e.target.value)}
-          className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-700 focus:outline-none focus:border-blue-600"
+          className="min-h-11 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 md:max-w-[190px]"
         >
           <option value="ALL">All Urgency Levels</option>
           <option value="CRITICAL">Critical Only</option>
@@ -113,7 +113,7 @@ export const EmergencyReportsPage: React.FC = () => {
         <select
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value)}
-          className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-700 focus:outline-none focus:border-blue-600"
+          className="min-h-11 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 md:max-w-[190px]"
         >
           <option value="ALL">All Incident Types</option>
           <option value="FLOOD">Flood</option>
@@ -128,7 +128,7 @@ export const EmergencyReportsPage: React.FC = () => {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-700 focus:outline-none focus:border-blue-600"
+          className="min-h-11 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 md:max-w-[190px]"
         >
           <option value="ALL">All Report Statuses</option>
           <option value="NEW">New / Unassigned</option>
@@ -139,7 +139,7 @@ export const EmergencyReportsPage: React.FC = () => {
       </div>
 
       {/* Reports Table / List */}
-      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
+      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
         {reportsError && (
           <div className="p-4 bg-red-50 border-b border-red-200 text-xs text-red-700">
             <strong>Error loading reports:</strong> {reportsError}
@@ -149,7 +149,7 @@ export const EmergencyReportsPage: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-600">
                 <th className="p-3.5">Type & ID</th>
                 <th className="p-3.5">Situation Description</th>
                 <th className="p-3.5">Urgency</th>
@@ -186,7 +186,7 @@ export const EmergencyReportsPage: React.FC = () => {
                     <td className="p-3.5 max-w-xs text-slate-700">
                       <p className="line-clamp-2">{report.description}</p>
                       {report.aiSummary && (
-                        <p className="text-[10px] text-blue-600 font-medium mt-1">🤖 {report.aiSummary}</p>
+                        <p className="text-[11px] text-blue-600 font-medium mt-1">AI: {report.aiSummary}</p>
                       )}
                     </td>
 
@@ -214,7 +214,7 @@ export const EmergencyReportsPage: React.FC = () => {
                     <td className="p-3.5">
                       <button
                         onClick={() => setSelectedReport(report)}
-                        className="px-2.5 py-1 rounded bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 font-semibold text-[11px] flex items-center gap-1 transition-colors"
+                        className="min-h-9 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-semibold text-xs flex items-center gap-1.5 transition-colors"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>Details</span>

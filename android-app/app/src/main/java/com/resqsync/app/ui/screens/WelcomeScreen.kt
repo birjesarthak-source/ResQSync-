@@ -1,11 +1,29 @@
-
 package com.resqsync.app.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.CellTower
+import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -16,135 +34,221 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.resqsync.app.ui.theme.ResQSyncDarkNavy
+import com.resqsync.app.ui.theme.ResQSyncEmergencyRed
+import com.resqsync.app.ui.theme.ResQSyncNavyGradientStart
+import com.resqsync.app.ui.theme.ResQSyncPrimaryBlue
 
 @Composable
 fun WelcomeScreen(
     onGetStarted: () -> Unit
 ) {
-    val darkBlue = Color(0xFF0F172A)
-    val blue = Color(0xFF2563EB)
-    val red = Color(0xFFDC2626)
-
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(
                 Brush.verticalGradient(
-                    listOf(
-                    Color(0xFF1E3A5F),
-                    Color(0xFF162B46),
-                    darkBlue
+                    colors = listOf(
+                        ResQSyncNavyGradientStart,
+                        Color(0xFF132238),
+                        ResQSyncDarkNavy
                     )
                 )
             )
-            .padding(28.dp)
+            .padding(horizontal = 24.dp, vertical = 28.dp)
     ) {
         Column(
             modifier = Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
+            // App Brand Header
             Column(
-                horizontalAlignment = Alignment.CenterHorizontally
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 Box(
-                    modifier = Modifier
-                        .size(100.dp)
-                        .background(red, RoundedCornerShape(28.dp)),
                     contentAlignment = Alignment.Center
                 ) {
+                    // Outer glow ring
+                    Box(
+                        modifier = Modifier
+                            .size(108.dp)
+                            .background(
+                                color = ResQSyncEmergencyRed.copy(alpha = 0.18f),
+                                shape = RoundedCornerShape(32.dp)
+                            )
+                    )
+                    // Inner emblem box
+                    Box(
+                        modifier = Modifier
+                            .size(92.dp)
+                            .background(
+                                color = ResQSyncEmergencyRed,
+                                shape = RoundedCornerShape(26.dp)
+                            )
+                            .border(
+                                width = 2.dp,
+                                color = Color.White.copy(alpha = 0.3f),
+                                shape = RoundedCornerShape(26.dp)
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "R",
+                            fontSize = 54.sp,
+                            fontWeight = FontWeight.Black,
+                            color = Color.White
+                        )
+                    }
+                }
+
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "ResQSync",
+                            style = MaterialTheme.typography.headlineLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White
+                        )
+                        Text(
+                            text = " AI",
+                            style = MaterialTheme.typography.headlineLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = ResQSyncEmergencyRed
+                        )
+                    }
+
                     Text(
-                        text = "R",
-                        fontSize = 60.sp,
+                        text = "DECENTRALIZED DISASTER COMMUNICATION",
+                        style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
-                        color = Color.White
+                        color = Color(0xFF93C5FD),
+                        letterSpacing = 1.2.sp,
+                        textAlign = TextAlign.Center
                     )
                 }
 
-                Spacer(modifier = Modifier.height(22.dp))
-
-                Row {
-                    Text(
-                        "ResQSync",
-                        fontSize = 34.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White
-                    )
-                    Text(
-                        " AI",
-                        fontSize = 34.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = red
-                    )
+                // Feature Pill Badges
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    FeatureBadge(icon = Icons.Default.WifiOff, label = "Offline Mesh")
+                    FeatureBadge(icon = Icons.Default.Shield, label = "AI Assisted")
+                    FeatureBadge(icon = Icons.Default.CellTower, label = "Zero Internet")
                 }
-
-                Text(
-                    text = "DECENTRALIZED DISASTER COMMUNICATION",
-                    color = blue,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center
-                )
             }
 
+            // Headline & Message
             Column(
-                horizontalAlignment = Alignment.CenterHorizontally
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 Text(
                     text = "Stay connected.\nReport. Relay. Rescue.",
-                    fontSize = 29.sp,
-                    lineHeight = 38.sp,
-                    fontWeight = FontWeight.Bold,
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.ExtraBold,
                     color = Color.White,
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
+                    lineHeight = 34.sp
                 )
 
-                Spacer(modifier = Modifier.height(20.dp))
-
                 Text(
-                    text = "An intelligent emergency communication " +
-                            "network that helps people share critical " +
-                            "alerts and coordinate rescue efforts, even " +
-                            "when internet and mobile networks are unavailable.",
-                    fontSize = 15.sp,
-                    lineHeight = 25.sp,
+                    text = "An intelligent emergency communication network that helps people share critical alerts and coordinate rescue efforts, even when internet and mobile networks are unavailable.",
+                    style = MaterialTheme.typography.bodyMedium,
                     color = Color(0xFFCBD5E1),
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
+                    lineHeight = 22.sp,
+                    modifier = Modifier.padding(horizontal = 8.dp)
                 )
             }
 
+            // Action Button & Footer
             Column(
-                horizontalAlignment = Alignment.CenterHorizontally
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 Button(
                     onClick = onGetStarted,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(58.dp),
-                    shape = RoundedCornerShape(18.dp),
+                        .height(56.dp),
+                    shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = blue
+                        containerColor = ResQSyncPrimaryBlue,
+                        contentColor = Color.White
+                    ),
+                    elevation = ButtonDefaults.buttonElevation(
+                        defaultElevation = 4.dp,
+                        pressedElevation = 8.dp
                     )
                 ) {
-                    Text(
-                        text = "Get Started  →",
-                        color = Color.White,
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold
-                    )
+                    Row(
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Get Started",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Spacer(modifier = Modifier.size(8.dp))
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
                 }
-
-                Spacer(modifier = Modifier.height(22.dp))
 
                 Text(
                     text = "OFFLINE-FIRST • PEER-TO-PEER • AI-ASSISTED",
-                    color = Color(0xFF9CAFC0),
-                    fontSize = 10.sp,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color(0xFF94A3B8),
+                    letterSpacing = 1.sp,
                     textAlign = TextAlign.Center
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun FeatureBadge(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    label: String
+) {
+    Surface(
+        color = Color.White.copy(alpha = 0.1f),
+        shape = CircleShape,
+        border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.15f))
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = Color(0xFF60A5FA),
+                modifier = Modifier.size(12.dp)
+            )
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                color = Color.White,
+                fontWeight = FontWeight.SemiBold
+            )
         }
     }
 }

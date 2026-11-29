@@ -16,7 +16,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu }) => {
   const activeCount = reports.filter((r) => r.status !== 'RESOLVED').length;
 
   return (
-    <header className="h-20 bg-white/95 backdrop-blur border-b border-slate-200/80 px-4 lg:px-6 flex items-center justify-between sticky top-0 z-30">
+    <header className="h-16 lg:h-20 bg-white/95 backdrop-blur border-b border-slate-200/80 px-3 sm:px-4 lg:px-6 flex items-center justify-between gap-2 sticky top-0 z-30">
       {/* Left: Mobile Toggle & Section Name */}
       <div className="flex items-center gap-3">
         <button
@@ -34,8 +34,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu }) => {
       </div>
 
       {/* Center: Live Alert Counters */}
-      <div className="flex items-center gap-2 sm:gap-4">
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200">
+      <div className="flex items-center gap-1.5 sm:gap-3">
+        <div className="flex items-center gap-1.5 px-2 sm:px-3 py-2 rounded-lg bg-blue-50 border border-blue-200">
           <Radio className="w-4 h-4 text-blue-600" />
           <div className="text-xs">
             <span className="text-slate-500 hidden sm:inline">Active Incidents: </span>
@@ -43,7 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu }) => {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-red-50 border border-red-200">
+        <div className="flex items-center gap-1.5 px-2 sm:px-3 py-2 rounded-lg bg-red-50 border border-red-200">
           <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
           <div className="text-xs">
             <span className="text-red-700 hidden sm:inline">Critical: </span>
@@ -55,7 +55,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu }) => {
         <button
           onClick={() => refetchReports()}
           disabled={isLoadingReports}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-600 text-xs font-semibold transition-colors disabled:opacity-50"
+          className="flex items-center justify-center gap-1.5 min-h-9 px-2 sm:px-3 rounded-lg bg-blue-600 hover:bg-blue-700 border border-blue-600 text-white text-xs font-semibold transition-colors disabled:opacity-50"
           title="Sync live records from Supabase"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${isLoadingReports ? 'animate-spin' : ''}`} />

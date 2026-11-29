@@ -44,7 +44,7 @@ export const DashboardOverviewPage: React.FC = () => {
         <div className="flex items-center gap-3">
           <Link
             to="/reports"
-            className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-xs transition-colors"
+            className="min-h-10 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition-colors"
           >
             <span>All Emergency Reports</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -92,11 +92,11 @@ export const DashboardOverviewPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left 2 Columns: Urgent Action Queue */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
-            <div className="p-4 border-b border-slate-200 bg-slate-50/80 flex items-center justify-between">
+          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+            <div className="p-4 border-b border-slate-200 bg-slate-50/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Flame className="w-4 h-4 text-red-600" />
-                <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wider">Urgent Incident Queue</h2>
+                <h2 className="text-sm font-bold text-slate-800 uppercase">Urgent Incident Queue</h2>
               </div>
               <span className="text-xs text-slate-500 font-mono">Sorted by urgency & timestamp</span>
             </div>
@@ -121,7 +121,7 @@ export const DashboardOverviewPage: React.FC = () => {
                       </div>
                       <p className="text-xs text-slate-600 line-clamp-2">{report.description}</p>
                       {report.aiSummary && (
-                        <p className="text-[11px] text-blue-600 font-medium">🤖 AI: {report.aiSummary}</p>
+                        <p className="text-[11px] text-blue-600 font-medium">AI: {report.aiSummary}</p>
                       )}
                     </div>
 
@@ -145,8 +145,8 @@ export const DashboardOverviewPage: React.FC = () => {
 
         {/* Right 1 Column: Recent Broadcast Updates */}
         <div className="space-y-6">
-          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs p-4">
-            <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wider mb-3 pb-2 border-b border-slate-100 flex items-center justify-between">
+          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm p-4">
+            <h2 className="text-sm font-bold text-slate-800 uppercase mb-3 pb-2 border-b border-slate-100 flex items-center justify-between">
               <span>Rescue Updates</span>
               <Radio className="w-4 h-4 text-blue-600" />
             </h2>

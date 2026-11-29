@@ -163,7 +163,7 @@ fun OfflineMapPicker(
                     }
                 }
 
-                BoxWithConstraints(
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 260.dp, max = 420.dp)

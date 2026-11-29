@@ -31,8 +31,8 @@ export const DashboardLayout: React.FC = () => {
 
 
         {/* Scrollable Page Body */}
-        <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8 bg-[#f4f7fb]">
-          <div className="max-w-7xl mx-auto">
+        <main className="flex-1 overflow-y-auto p-3 sm:p-5 lg:p-6 xl:p-8 bg-[#f4f7fb]">
+          <div className="mx-auto w-full max-w-[1440px]">
             <Outlet />
           </div>
         </main>
